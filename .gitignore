@@ -1,0 +1,7 @@
+*.class
+*.jar
+out/
+build/
+target/
+.idea/
+.vscode/
