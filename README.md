@@ -1,31 +1,48 @@
 # Smart Expense Tracker
 
-A beginner-friendly Java console application for tracking daily expenses and managing a budget.
+A Java full-stack application for tracking expenses and monthly budgets.
 
 ## Features
-- Set a monthly budget
-- Add categorized expenses
-- View expense history
-- Calculate total expenses and remaining balance
-- Receive budget warnings
-- Validate numeric input
+- Responsive dashboard
+- Add, edit and delete expenses
+- Monthly budget, balance and category totals
+- Budget warnings
+- Persistent MySQL storage
 
-## Technologies
-Java, OOP, ArrayList, Scanner and exception handling.
+## Requirements
+JDK 17+, Maven 3.6.3+, MySQL Server.
 
-## Run locally
-Install JDK 8 or newer, then run:
+## Setup (Windows PowerShell)
+1. Start MySQL and execute database/schema.sql in MySQL Workbench.
+2. Open the repository in VS Code.
+3. Configure database credentials in the terminal (do not commit passwords):
 
+```powershell
+$env:DB_USER="root"
+$env:DB_PASSWORD="your-local-password"
+mvn spring-boot:run
+```
+
+4. Open http://localhost:8080 in your browser. Hibernate creates the tables automatically. Optional DB_URL environment variable overrides the default JDBC URL.
+
+## API
+- GET /api/expenses?month=2026-12
+- POST /api/expenses
+- PUT /api/expenses/{id}
+- DELETE /api/expenses/{id}
+- GET /api/budget?month=2026-12
+- PUT /api/budget
+
+Expense JSON fields: category, amount, date (YYYY-MM-DD).
+Budget JSON fields: month (YYYY-MM), amount.
+
+## Original console application
 ```bash
 javac ExpenseTracker.java
 java ExpenseTracker
 ```
 
-## Example
-Set a budget of Rs. 10000 and add Food (Rs. 1500), Travel (Rs. 800) and Shopping (Rs. 1200). The total is Rs. 3500 and remaining balance is Rs. 6500.
+The console version stores data only in memory. The web version uses MySQL.
 
 ## Limitations
-Data is stored in memory and is lost when the application exits. Monthly reset and persistent storage are not implemented. Amounts use double for this educational example.
-
-## Future improvements
-File storage, MySQL integration and a graphical interface.
+Local single-user educational application, without authentication. Do not expose it publicly without adding authentication and production security. Database schema updates are managed by Hibernate for development. The application has not been integration-tested against a running MySQL instance.
